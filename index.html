@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自我覺察：愛蓮說花型檢核</title>
+    <!-- Google Fonts: Noto Serif TC for elegant text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&family=Zen+Maru+Gothic:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- No external Chart library needed -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">自.覺</div>
+        <div class="nav-links">
+            <a href="#" onclick="app.showPage('landing')">首頁</a>
+            <a href="#" onclick="app.toggleTeacherLogin()">教師入口</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- SECTION: Landing Page -->
+        <section id="landing-page" class="page active">
+            <header class="hero">
+                <div class="hero-content">
+                    <h1>花型自我檢核</h1>
+                    <p class="subtitle">搭配課文《愛蓮說》</p>
+                    <p class="description">
+                        找出你的內在特質，了解自己的學習與生活風格。<br>
+                        三種花型都重要，重點是比例是否健康。
+                    </p>
+                </div>
+            </header>
+
+            <div class="flower-cards">
+                <div class="flower-card lotus">
+                    <div class="icon">🪷</div>
+                    <h2>蓮花型</h2>
+                    <p>我有自己的價值判斷，知道「什麼是重要的」，不容易被外界影響。</p>
+                </div>
+                <div class="flower-card chrysanthemum">
+                    <div class="icon">🌼</div>
+                    <h2>菊花型</h2>
+                    <p>我做事穩定、有耐心，願意持續完成該做的事。</p>
+                </div>
+                <div class="flower-card peony">
+                    <div class="icon">🌺</div>
+                    <h2>牡丹型</h2>
+                    <p>我在意表現與成果，願意讓別人看見自己的努力與能力。</p>
+                </div>
+            </div>
+
+            <div class="start-btn-container">
+                <input type="text" id="student-name" placeholder="請輸入你的姓名" class="name-input">
+                <button class="btn-primary" onclick="app.startSurvey()">開始檢測</button>
+            </div>
+        </section>
+
+        <!-- SECTION: Survey -->
+        <section id="survey-page" class="page">
+            <div class="survey-header">
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div class="question-counter">第 <span id="current-q">1</span> / 20 題</div>
+            </div>
+
+            <div id="question-container" class="question-card">
+                <!-- Question content injected by JS -->
+            </div>
+
+            <div class="survey-controls">
+                <!-- Options 1-5 injected by JS -->
+            </div>
+        </section>
+
+        <!-- SECTION: Calculating/Loading -->
+        <section id="loading-page" class="page centered">
+            <div class="loader">
+                <div class="flower-spinner"></div>
+                <p>正在分析你的花型...</p>
+            </div>
+        </section>
+
+        <!-- SECTION: Results -->
+        <section id="result-page" class="page">
+            <div class="result-header">
+                <h2><span id="result-name">同學</span> 的分析報告</h2>
+            </div>
+
+            <div class="result-content">
+                <div class="result-summary text-center">
+                    <p class="summary-text">你的花型比例分析</p>
+                </div>
+
+                <!-- Pure CSS Pie/Donut Chart -->
+                <div class="pie-chart-wrapper">
+                    <div id="pie-chart" class="pie-chart">
+                        <div class="pie-center">
+                            <span class="label">主要花型</span>
+                            <strong id="dominant-type" class="value">--</strong>
+                        </div>
+                    </div>
+                    <div id="chart-legend" class="chart-legend">
+                        <!-- Legend items injected by JS -->
+                    </div>
+                </div>
+
+                <div class="scores-container">
+                    <div class="score-card lotus">
+                        <h3>蓮花型</h3>
+                        <div class="score-value"><span id="score-lotus">0</span>%</div>
+                        <p class="score-ref">建議: 35% ~ 45%</p>
+                    </div>
+                    <div class="score-card chrysanthemum">
+                        <h3>菊花型</h3>
+                        <div class="score-value"><span id="score-chrysanthemum">0</span>%</div>
+                        <p class="score-ref">建議: 30% ~ 40%</p>
+                    </div>
+                    <div class="score-card peony">
+                        <h3>牡丹型</h3>
+                        <div class="score-value"><span id="score-peony">0</span>%</div>
+                        <p class="score-ref">建議: 15% ~ 30%</p>
+                    </div>
+                </div>
+
+                <div id="feedback-section" class="feedback-box">
+                    <h3>💡 成長建議</h3>
+                    <ul id="feedback-list"></ul>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="app.reset()">重新測驗</button>
+                    <button class="btn-primary" onclick="window.print()">列印報告</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Teacher Dashboard -->
+        <section id="teacher-page" class="page">
+            <div class="dashboard-header">
+                <h2>教師管理後台</h2>
+                <button class="btn-small" onclick="app.showPage('landing')">返回首頁</button>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-box">
+                    <h3>已收卷份數</h3>
+                    <p id="total-submissions">0</p>
+                </div>
+                <div class="stat-box">
+                    <h3>清除資料</h3>
+                    <button class="btn-danger" onclick="app.clearData()">清空所有紀錄</button>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>姓名</th>
+                        <th>時間</th>
+                        <th>蓮花 %</th>
+                        <th>菊花 %</th>
+                        <th>牡丹 %</th>
+                        <th>主要建議</th>
+                    </tr>
+                </thead>
+                <tbody id="student-list">
+                    <!-- Data rows injected by JS -->
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
